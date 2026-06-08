@@ -1,0 +1,7 @@
+{
+    "command.newSession.title": "New Chat Session",
+    "command.clearHistory.title": "Clear Chat History",
+    "config.defaultModel.description": "Default AI model for new chat sessions",
+    "viewsContainers.title": "Copilot",
+    "views.chat.name": "Copilot-OSS Chat"
+}

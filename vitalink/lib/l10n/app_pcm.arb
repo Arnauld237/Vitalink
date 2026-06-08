@@ -1,0 +1,26 @@
+{
+  "@@locale": "pcm",
+  
+  "appName": "VitaLink",
+  "ok": "Correct",
+  "annuler": "No do",
+  "confirmer": "Confirm",
+  "continuer": "Continue",
+  "retour": "Go back",
+  
+  "connexion": "Log in",
+  "inscription": "Register",
+  "deconnexion": "Log out",
+  
+  "sosTitre": "EMERGENCY",
+  "sosDescription": "Emergency call dey go",
+  "sosMaintenir": "Hold am for call",
+  
+  "passSanteTitre": "Pass Santé",
+  "passSanteDescription": "Scan dis code for emergency",
+  
+  "triageTitre": "Smart Triage",
+  "triageNiveauUrgent": "Urgent",
+  "triageNiveauModere": "Small small",
+  "triageNiveauBenin": "Fine"
+}

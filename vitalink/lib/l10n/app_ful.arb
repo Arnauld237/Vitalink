@@ -1,0 +1,26 @@
+{
+  "@@locale": "ful",
+  
+  "appName": "VitaLink",
+  "ok": "Ohoo",
+  "annuler": "Accu",
+  "confirmer": "Tabitinu",
+  "continuer": "Yeeso",
+  "retour": "Caggal",
+  
+  "connexion": "Nastugol",
+  "inscription": "Winnditugol",
+  "deconnexion": "Wurtugol",
+  
+  "sosTitre": "URGENCE",
+  "sosDescription": "Ewnagol durngol",
+  "sosMaintenir": "Bannu ngam ewnagol",
+  
+  "passSanteTitre": "Pass Santé",
+  "passSanteDescription": "Ndaaru QR code o",
+  
+  "triageTitre": "Triage Intelligent",
+  "triageNiveauUrgent": "Durngol",
+  "triageNiveauModere": "Haggu",
+  "triageNiveauBenin": "Jam"
+}

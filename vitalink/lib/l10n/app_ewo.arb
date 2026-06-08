@@ -1,0 +1,26 @@
+{
+  "@@locale": "ewo",
+  
+  "appName": "VitaLink",
+  "ok": "Mveng",
+  "annuler": "Tebe",
+  "confirmer": "Yange",
+  "continuer": "Ke yeeso",
+  "retour": "Mvuz",
+  
+  "connexion": "Nying",
+  "inscription": "Tsili dzoe",
+  "deconnexion": "Kulu",
+  
+  "sosTitre": "URGENCE",
+  "sosDescription": "Loeg dzoe",
+  "sosMaintenir": "Bibi mu",
+  
+  "passSanteTitre": "Pass Santé",
+  "passSanteDescription": "Scan QR code mu",
+  
+  "triageTitre": "Triage Intelligent",
+  "triageNiveauUrgent": "A dzu nti",
+  "triageNiveauModere": "Abeng",
+  "triageNiveauBenin": "Mbe"
+}
