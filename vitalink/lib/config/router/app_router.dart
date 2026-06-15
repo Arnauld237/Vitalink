@@ -1,19 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import '../../core/constants/app_strings.dart';
-import '../../features/auth/presentation/pages/login_page.dart';
-import '../../features/auth/presentation/pages/register_page.dart';
-import '../../features/profil/presentation/pages/profil_page.dart';
-import '../../features/triage/presentation/pages/triage_page.dart';
-import '../../features/sos/presentation/pages/sos_page.dart';
-import '../../features/pass_sante/presentation/pages/pass_sante_page.dart';
-import '../../features/carte_sante/presentation/pages/carte_page.dart';
-import '../../features/suivi_chronique/presentation/pages/suivi_page.dart';
-import '../../features/teleconsultation/presentation/pages/teleconsultation_page.dart';
-import '../../features/prevention/presentation/pages/prevention_page.dart';
-import '../../features/plan_soins/presentation/pages/plan_soins_page.dart';
-import '../../features/dashboard/presentation/pages/dashboard_page.dart';
-import '../widgets/main_shell.dart';
+import 'package:vitalink/config/widgets/main_shell.dart';
+import 'package:vitalink/core/constants/app_strings.dart';
+import 'package:vitalink/core/di/injection.dart';
+import 'package:vitalink/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:vitalink/features/auth/presentation/pages/login_page.dart';
+import 'package:vitalink/features/auth/presentation/pages/register_page.dart';
+import 'package:vitalink/features/carte_sante/presentation/pages/carte_page.dart';
+import 'package:vitalink/features/dashboard/presentation/pages/dashboard_page.dart';
+import 'package:vitalink/features/pass_sante/presentation/pages/pass_sante_page.dart';
+import 'package:vitalink/features/pass_sante/presentation/pages/qr_scanner_page.dart';
+import 'package:vitalink/features/plan_soins/presentation/pages/plan_soins_page.dart';
+import 'package:vitalink/features/prevention/presentation/pages/prevention_page.dart';
+import 'package:vitalink/features/profil/presentation/pages/profil_page.dart';
+import 'package:vitalink/features/sos/presentation/pages/sos_page.dart';
+import 'package:vitalink/features/suivi_chronique/presentation/pages/suivi_page.dart';
+import 'package:vitalink/features/teleconsultation/presentation/pages/teleconsultation_page.dart';
+import 'package:vitalink/features/triage/presentation/pages/triage_page.dart';
 
 /// Clé de navigation globale pour accéder au contexte depuis n'importe où
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
@@ -67,6 +70,11 @@ class AppRouter {
         path: '/pass-sante',
         name: AppStrings.passSanteTitre,
         builder: (context, state) => const PassSantePage(),
+      ),
+      GoRoute(
+        path: '/pass-sante/scan',
+        name: 'pass-sante-scan',
+        builder: (context, state) => const QrScannerPage(),
       ),
       
       // ShellRoute pour la navigation principale avec bottom bar
@@ -130,18 +138,19 @@ class AppRouter {
     
     // Redirection si non authentifié
     redirect: (context, state) {
-      // TODO: Implémenter la vérification d'authentification
-      // final isAuthenticated = getIt<AuthBloc>().state is Authenticated;
-      // final isAuthRoute = state.matchedLocation.startsWith('/auth');
-      // 
-      // if (!isAuthenticated && !isAuthRoute) {
-      //   return '/auth/login';
-      // }
-      // 
-      // if (isAuthenticated && isAuthRoute) {
-      //   return '/';
-      // }
-      
+      // TODO(Dev): Implémenter la vérification d'authentification
+      final authBloc = getIt<AuthBloc>();
+      final isAuthenticated = authBloc.state is AuthAuthenticated;
+      final isAuthRoute = state.matchedLocation.startsWith('/auth');
+
+      if (!isAuthenticated && !isAuthRoute) {
+        return '/auth/login';
+      }
+
+      if (isAuthenticated && isAuthRoute) {
+        return '/';
+      }
+
       return null;
     },
     
@@ -159,7 +168,7 @@ class AppRouter {
             ),
             const SizedBox(height: 8),
             Text(
-              'La page ${state.uri.path} n\'existe pas',
+              "La page ${state.uri.path} n'existe pas",
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: 24),
